@@ -1,0 +1,124 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  color: white;
+}
+
+.products-container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Левая колонка — кнопки */
+.products.left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Правая колонка — центрируем содержимое */
+.products.right {
+  flex-direction: row;
+  flex: 1; /* занимает оставшееся пространство */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start; /* по горизонтали центр */
+  align-items: flex-start; /* сверху */
+  gap: 20px;
+}
+
+.productCard{
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 12px;
+  width: 200px;
+  height: 350px;
+  text-align: center;
+}
+
+.productImg{
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+}
+
+
+:root {
+  /* устанавливаем размер для стандартизации элементов */
+  --m: 1rem;
+  /* используемые цвета */
+  --red: #FF6565;
+  --pink: #FF64F9;
+  --purple: #6B5FFF;
+  --blue: #4D8AFF;
+  --green: #5BFF89;
+  --yellow: #FFEE55;
+  --orange: #FF6D1B;
+}
+
+button, input {
+  margin: 10px auto;
+  /* задаём границу */
+  border: calc(0.08 * var(--m)) solid transparent;
+  /* относительное позиционирование элементов */
+  position: relative;
+  /* цвет текста */
+  color: #F3F3F3;
+  /* размер шрифта */
+  font-size: var(--m);
+  /* радиус скругления кнопки */
+  border-radius: calc(0.7 * var(--m));
+  /* внутренний отступ текста от кнопки */
+  padding: calc(0.5 * var(--m)) calc(1 * var(--m));
+  /* гибкая вёрстка */
+  display: flex;
+  /* выравниваем содержимое по центру */
+  justify-content: center;
+  /* меняем курсор, который появится на кнопке */
+  cursor: pointer;
+  /* делаем фоновый градиент по границе кнопки */
+  background:linear-gradient(#121213, #121213), linear-gradient(#121213 50%, rgba(18, 18, 19, 0.6) 80%, rgba(18, 18, 19, 0)),
+  linear-gradient(90deg, var(--orange), var(--yellow), var(--green), var(--blue), var(--purple), var(--pink), var(--red));
+  background-origin: border-box;
+  /* как мы обрезаем фон */
+  background-clip: padding-box, border-box, border-box;
+  /* растягиваем фоновый градиент */
+  background-size: 200%;
+  /* включаем анимацию */
+  animation: animate 2s infinite linear;
+}
+@keyframes animate {
+  /* учитываем растяжение фона в анимации */
+  0% {background-position: 0}
+  100% {background-position: 200%}
+}
+
+button::before {
+  /* добавляем пустой контент, чтобы появился блок */
+  content: '';
+  /* делаем фоновый градиент под кнопкой */
+  background: linear-gradient(90deg, var(--orange), var(--yellow), var(--green), var(--blue), var(--purple), var(--pink), var(--red));
+  /* высота и ширина градиента */
+  height: 30%;
+  width: 60%;
+  /* включаем абсолютное позиционирование */
+  position: absolute;
+  /* сдвигаем градиент вниз относительно кнопки */
+  bottom: -20%;
+  /* перемещаем слой с градиентом на самый низ */
+  z-index: -5;
+  /* растягиваем фоновый градиент */
+  background-size: 200%;
+  /* запускаем анимацию */
+  animation: animate 2s infinite linear;
+  /* добавляем размытие к градиенту */
+  filter: blur(calc(1 * var(--m)));
+}
+
+button:hover, button:hover::before {
+  /* ускоряем анимацию */
+  animation: animate 0.5s infinite linear;
+}
