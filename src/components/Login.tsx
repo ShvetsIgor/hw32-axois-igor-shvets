@@ -2,7 +2,6 @@ import {useState} from "react";
 import {useNavigate} from "react-router-dom";
 import {axiosRequest} from "../api/requests.ts";
 
-
 const Login = () => {
 
     const navigate = useNavigate();
@@ -48,6 +47,7 @@ const Login = () => {
                         name="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
+                        required
                     />
                 </label>
                 <input

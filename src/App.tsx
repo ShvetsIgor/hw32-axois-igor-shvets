@@ -6,8 +6,6 @@ import Error from "./components/Error.tsx";
 
 function App() {
 
-
-
     return (
         <Routes>
             <Route path={'*'} element={<Login />} />
@@ -18,4 +16,4 @@ function App() {
     )
 }
 
-export default App
+export default App;

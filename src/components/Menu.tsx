@@ -3,7 +3,6 @@ import {useEffect, useState} from "react";
 import type {Product} from "../utils/types.ts";
 import {axiosRequest} from "../api/requests.ts";
 
-
 const Menu = () => {
 
     const [data, setData] = useState<Product[]>([]);
@@ -20,7 +19,6 @@ const Menu = () => {
     const handleAllProducts = async () => {
 
         const response = await axiosRequest.get<Product[]>('/products');
-        // console.log(response.data)
         return response.data;
     }
 

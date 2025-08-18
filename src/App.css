@@ -3,7 +3,7 @@
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
-  color: white;
+  color: #cc7171;
 }
 
 .products-container {
@@ -12,21 +12,19 @@
   padding: 20px;
 }
 
-/* Левая колонка — кнопки */
 .products.left {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-/* Правая колонка — центрируем содержимое */
 .products.right {
   flex-direction: row;
-  flex: 1; /* занимает оставшееся пространство */
+  flex: 1;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start; /* по горизонтали центр */
-  align-items: flex-start; /* сверху */
+  justify-content: flex-start;
+  align-items: flex-start;
   gap: 20px;
 }
 
@@ -35,7 +33,7 @@
   border-radius: 10px;
   padding: 12px;
   width: 200px;
-  height: 350px;
+  height: 360px;
   text-align: center;
 }
 
